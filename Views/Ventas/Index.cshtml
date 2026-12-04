@@ -1,0 +1,305 @@
+@model List<MokaHouse.Models.Venta>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MokaHouse - Inicio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6ede2;
+    color: #2e1a10;
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #3a2112 0%%, #241209 100%%);
+    color: #fff8f0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow: 4px 0 18px rgba(36, 18, 9, 0.14);
+}
+.brand-box {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.14);
+    margin-bottom: 10px;
+}
+.brand-cup {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
+    border-radius: 18px;
+    background: rgba(214, 162, 118, 0.18);
+    border: 1px solid rgba(214, 162, 118, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    transition: transform 0.3s ease;
+}
+.brand-cup:hover { transform: translateY(-3px) rotate(-3deg); }
+.brand-title { font-size: 24px; font-weight: 800; color: #fff8f0; letter-spacing: 0.4px; }
+.brand-sub { font-size: 12px; color: #dfc2a3; margin-top: 3px; }
+.nav-link {
+    display: block;
+    color: #f3e3d2;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.22s ease;
+}
+.nav-link:hover {
+    background: rgba(214, 162, 118, 0.2);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+.nav-link.active {
+    background: #c98c5b;
+    color: #231209;
+    font-weight: 700;
+}
+.main {
+    flex: 1;
+    padding: 22px 28px 36px;
+}
+.topbar {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(58, 33, 18, 0.05);
+}
+.topbar-title { margin: 0; font-size: 20px; font-weight: 800; color: #2e1a10; }
+.topbar-sub { margin: 2px 0 0; font-size: 13px; color: #6e4f3a; }
+.date-pill {
+    background: #f3e5d6;
+    color: #3a2112;
+    border: 1px solid #dec3a6;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.banner {
+    background: linear-gradient(105deg, #2d180d 0%%, #5c361f 58%%, #9c6644 100%%);
+    color: #fffaf4;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 24px rgba(46, 26, 16, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(46, 26, 16, 0.18);
+}
+.banner-tag {
+    display: inline-block;
+    background: rgba(255, 250, 244, 0.16);
+    color: #f7dfc6;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.banner h1 {
+    margin: 10px 0 6px;
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
+}
+.banner p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    font-style: italic;
+    color: #fce8d2;
+}
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-gold {
+    background: #d89b68;
+    color: #231209;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-gold:hover { background: #e6ad7d; transform: translateY(-2px); }
+.btn-ghost {
+    background: rgba(255, 250, 244, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 250, 244, 0.28);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+.btn-ghost:hover { background: rgba(255, 250, 244, 0.26); }
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.kpi {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-bottom: 4px solid #8c583a;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(58, 33, 18, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(58, 33, 18, 0.1);
+}
+.kpi span { font-size: 12px; text-transform: uppercase; color: #75543e; font-weight: 700; }
+.kpi strong { display: block; font-size: 26px; color: #2e1a10; margin-top: 6px; }
+.kpi small { display: block; margin-top: 6px; font-size: 12px; color: #6e4f3a; font-weight: 600; }
+.panel {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(58, 33, 18, 0.05);
+}
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.panel h2 { margin: 0; font-size: 18px; color: #2e1a10; }
+.link-more { color: #6f4226; text-decoration: none; font-weight: 700; font-size: 13px; }
+.link-more:hover { text-decoration: underline; }
+table { width: 100%%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px; color: #6e4f3a; border-bottom: 2px solid #ead8c3; font-size: 13px; }
+td { padding: 11px 10px; border-bottom: 1px solid #f1e4d5; color: #2e1a10; }
+tbody tr { transition: background 0.18s ease; }
+tbody tr:hover { background: #fdf3e7; }
+.footer-note {
+    margin-top: 18px;
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: #6e4f3a;
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-cup">?</div>
+        <div class="brand-title">MokaHouse</div>
+        <div class="brand-sub">Coffee &amp; More</div>
+    </div>
+    <a href="/Ventas/Index" class="nav-link active">Inicio</a>
+    <a href="/Ventas/NuevaVenta" class="nav-link">Nueva Venta</a>
+    <a href="/Ventas/Historial" class="nav-link">Historial</a>
+    <a href="/Ventas/Inventario" class="nav-link">Inventario</a>
+    <a href="/Ventas/Estadisticas" class="nav-link">Estadistica</a>
+</aside>
+<main class="main">
+    <header class="topbar">
+        <div>
+            <h2 class="topbar-title">Bienvenido a MokaHouse</h2>
+            <p class="topbar-sub">Gestiona tu cafeteria de forma facil, rapida y ordenada.</p>
+        </div>
+        <div class="date-pill">@DateTime.Now.ToString("dd MMM yyyy")</div>
+    </header>
+    <section class="banner">
+        <span class="banner-tag">MokaHouse Cafeteria</span>
+        <h1>MokaHouse</h1>
+        <p>"Mas que cafe, una experiencia."</p>
+        <div class="btn-row">
+            <a href="/Ventas/NuevaVenta" class="btn-gold">Registrar Venta</a>
+            <a href="/Ventas/Estadisticas" class="btn-ghost">Ver Estadistica</a>
+        </div>
+    </section>
+    <section class="kpis">
+        <div class="kpi">
+            <span>Total Ventas</span>
+            <strong>@ViewBag.TotalVentas</strong>
+            <small>Registros en SQLite</small>
+        </div>
+        <div class="kpi">
+            <span>Ingreso Total</span>
+            <strong>@ViewBag.IngresoTotal</strong>
+            <small>Acumulado de ventas</small>
+        </div>
+        <div class="kpi">
+            <span>Media de Venta</span>
+            <strong>@Convert.ToDouble(ViewBag.Media).ToString("0.00")</strong>
+            <small>Promedio por pedido</small>
+        </div>
+        <div class="kpi">
+            <span>Productos en Stock</span>
+            <strong>@ViewBag.TotalProductos</strong>
+            <small>Catalogo activo</small>
+        </div>
+    </section>
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Ultimas Ventas Registradas</h2>
+            <a href="/Ventas/Historial" class="link-more">Ver historial completo -&gt;</a>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <p style="color:#6e4f3a; margin:0;">Aun no hay ventas registradas. Haz clic en "Registrar Venta" para comenzar.</p>
+        }
+        else
+        {
+            <table>
+                <thead><tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Cant.</th><th>Total</th></tr></thead>
+                <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td>#@v.Id</td>
+                        <td>(v.Cliente?.Nombre ?? "General")</td>
+                        <td>(v.Producto?.Nombre ?? "Producto")</td>
+                        <td>@v.Cantidad</td>
+                        <td><strong>@v.Total</strong></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </section>
+    <footer class="footer-note">
+        <span><strong>MokaHouse</strong> - Sistema Integrador de Cafeteria</span>
+        <span>Mas que cafe, una experiencia.</span>
+    </footer>
+</main>
+</body>
+</html>

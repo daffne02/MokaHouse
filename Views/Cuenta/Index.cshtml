@@ -1,0 +1,124 @@
+@model List<MokaHouse.Models.Usuario>
+@{
+    Layout = null;
+    var activo = ViewBag.UsuarioActivo as MokaHouse.Models.Usuario;
+    var nombreActivo = activo != null ? activo.Nombre : "Sin cuenta activa";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MokaHouse - Cuentas de Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: #f5ece1; color: #3a2316; display: flex; min-height: 100vh; }
+.sidebar { width: 235px; background: linear-gradient(180deg, #3c2214 0%%, #2b170d 100%%); color: #fbf3e8; padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+.logo-area { text-align: center; padding-bottom: 18px; border-bottom: 1px solid rgba(251, 243, 232, 0.14); margin-bottom: 14px; }
+.logo-area h2 { margin: 8px 0 2px; font-family: 'Playfair Display', Georgia, serif; font-size: 25px; color: #fff9f2; }
+.logo-area small { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #dfc3a5; }
+.nav-menu { display: flex; flex-direction: column; gap: 6px; }
+.nav-item { display: block; text-decoration: none; color: #ebd8c4; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: all 0.2s ease; }
+.nav-item:hover { background: rgba(255, 248, 240, 0.12); color: #ffffff; transform: translateX(4px); }
+.nav-item.active { background: #e9d5be; color: #2f190e; font-weight: 700; }
+.sidebar-foot { padding-top: 16px; border-top: 1px solid rgba(251, 243, 232, 0.12); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; color: #dfc3a5; text-align: center; }
+.content { flex: 1; padding: 24px 28px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; }
+.card-box { background: #fbf5ee; border: 1px solid #e7d5c1; border-radius: 18px; padding: 22px 24px; box-shadow: 0 6px 18px rgba(58, 35, 22, 0.06); }
+.card-box h1, .card-box h2 { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; color: #362013; }
+.sub { margin: 0 0 16px; font-size: 13px; font-style: italic; color: #7c5f4b; }
+.ok { background: #e6f4ea; border-left: 4px solid #2e7d32; color: #1b5e20; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+.err { background: #fdecea; border-left: 4px solid #c62828; color: #8e1515; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.field input, .field select { width: 100%%; padding: 10px 12px; border: 1px solid #d5be9f; border-radius: 10px; font-size: 14px; background: #fff; color: #3a2316; }
+.btn-dark { width: 100%%; background: #3c2214; color: #fffaf4; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn-use { background: #e9d5be; color: #2f190e; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+table { width: 100%%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 9px 8px; color: #7c5f4b; border-bottom: 1px solid #e6d4c0; font-size: 12px; }
+td { padding: 10px 8px; border-bottom: 1px solid #f0e4d6; }
+@@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+@@media (max-width: 780px) { body { flex-direction: column; } .sidebar { width: 100%%; } .nav-menu { flex-direction: row; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+    <div>
+        <div class="logo-area">
+            <h2>MokaHouse</h2>
+            <small>Coffee &amp; More</small>
+        </div>
+        <nav class="nav-menu">
+            <a href="/Ventas/Index" class="nav-item">Inicio</a>
+            <a href="/Ventas/NuevaVenta" class="nav-item">Nueva Venta</a>
+            <a href="/Ventas/Historial" class="nav-item">Historial</a>
+            <a href="/Ventas/Inventario" class="nav-item">Inventario</a>
+            <a href="/Ventas/Estadisticas" class="nav-item">Estadistica</a>
+            <a href="/Cuenta/Index" class="nav-item active">Cuentas</a>
+        </nav>
+    </div>
+    <div class="sidebar-foot">Mas que cafe, una experiencia</div>
+</aside>
+<main class="content">
+    @if (ViewBag.Mensaje != null) { <div class="ok">@ViewBag.Mensaje</div> }
+    @if (ViewBag.Error != null) { <div class="err">@ViewBag.Error</div> }
+    <div class="grid2">
+        <div class="card-box">
+            <h1>Crear Cuenta</h1>
+            <p class="sub">Cada 3 pedidos obtienes 10%% de descuento automatico.</p>
+            <form method="post" action="/Cuenta/Registrar">
+                <div class="field">
+                    <label>Nombre completo</label>
+                    <input type="text" name="nombre" placeholder="Ej. Mateo Quispe" required />
+                </div>
+                <div class="field">
+                    <label>Correo (opcional)</label>
+                    <input type="email" name="correo" placeholder="mateo@correo.com" />
+                </div>
+                <div class="field">
+                    <label>Tipo de cuenta</label>
+                    <select name="rol">
+                        <option value="Cliente">Cliente</option>
+                        <option value="Staff">Personal / Atencion</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-dark">Crear y Activar Cuenta</button>
+            </form>
+        </div>
+        <div class="card-box">
+            <h2>Cuentas Registradas</h2>
+            <p class="sub">Cuenta activa: @nombreActivo</p>
+            @if (Model.Count == 0)
+            {
+                <p style="color:#7c5f4b;">Aun no hay cuentas creadas. Registra la primera a la izquierda.</p>
+            }
+            else
+            {
+                <table>
+                    <thead><tr><th>Nombre</th><th>Rol</th><th>Pedidos</th><th>Accion</th></tr></thead>
+                    <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td><strong>@u.Nombre</strong></td>
+                            <td>@u.Rol</td>
+                            <td>@u.TotalPedidos</td>
+                            <td>
+                                <form method="post" action="/Cuenta/CambiarCuenta" style="display:inline;">
+                                    <input type="hidden" name="id" value="@u.Id" />
+                                    <button type="submit" class="btn-use">Usar cuenta</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</main>
+</body>
+</html>

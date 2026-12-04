@@ -1,0 +1,158 @@
+@model List<MokaHouse.Models.Venta>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MokaHouse - Estadistica</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6ede2;
+    color: #2e1a10;
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #3a2112 0%%, #241209 100%%);
+    color: #fff8f0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow: 4px 0 18px rgba(36, 18, 9, 0.14);
+}
+.brand-box {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.14);
+    margin-bottom: 10px;
+}
+.brand-title { font-size: 24px; font-weight: 800; color: #fff8f0; }
+.brand-sub { font-size: 12px; color: #dfc2a3; margin-top: 3px; font-style: italic; }
+.nav-link {
+    display: block;
+    color: #f3e3d2;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.22s ease;
+}
+.nav-link:hover {
+    background: rgba(214, 162, 118, 0.2);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+.nav-link.active {
+    background: #c98c5b;
+    color: #231209;
+    font-weight: 700;
+}
+.main { flex: 1; padding: 26px 28px 36px; }
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+.box {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-bottom: 4px solid #8c583a;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(58, 33, 18, 0.05);
+    transition: transform 0.22s ease;
+}
+.box:hover { transform: translateY(-3px); }
+.box small { display: block; font-size: 12px; text-transform: uppercase; color: #75543e; font-weight: 700; }
+.box strong { display: block; font-size: 25px; color: #2e1a10; margin-top: 6px; }
+.card {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 18px rgba(58, 33, 18, 0.06);
+}
+.card h1 { margin: 0 0 6px; font-size: 23px; color: #2e1a10; }
+.sub { margin: 0 0 16px; font-size: 13px; color: #6e4f3a; font-style: italic; }
+table { width: 100%%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px; color: #6e4f3a; border-bottom: 2px solid #ead8c3; font-size: 13px; }
+td { padding: 11px 10px; border-bottom: 1px solid #f1e4d5; color: #2e1a10; }
+.bar-bg {
+    width: 140px;
+    height: 10px;
+    background: #efe1d1;
+    border-radius: 999px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.bar-fill {
+    height: 100%%;
+    background: linear-gradient(90deg, #6f4226 0%%, #c98c5b 100%%);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-title">? MokaHouse</div>
+        <div class="brand-sub">Mas que cafe, una experiencia</div>
+    </div>
+    <a href="/Ventas/Index" class="nav-link">Inicio</a>
+    <a href="/Ventas/NuevaVenta" class="nav-link">Nueva Venta</a>
+    <a href="/Ventas/Historial" class="nav-link">Historial</a>
+    <a href="/Ventas/Inventario" class="nav-link">Inventario</a>
+    <a href="/Ventas/Estadisticas" class="nav-link active">Estadistica</a>
+</aside>
+<main class="main">
+    <div class="grid3">
+        <div class="box"><small>Muestra (n)</small><strong>@ViewBag.TotalVentas</strong></div>
+        <div class="box"><small>Media</small><strong>@Convert.ToDouble(ViewBag.Media).ToString("0.00")</strong></div>
+        <div class="box"><small>Moda</small><strong>@ViewBag.Moda</strong></div>
+        <div class="box"><small>Minimo</small><strong>@ViewBag.Minimo</strong></div>
+        <div class="box"><small>Maximo</small><strong>@ViewBag.Maximo</strong></div>
+        <div class="box"><small>Ingreso Total</small><strong>@ViewBag.IngresoTotal</strong></div>
+    </div>
+    <div class="card">
+        <h1>Distribucion y Frecuencia Relativa</h1>
+        <p class="sub">Mas que cafe, una experiencia.</p>
+        @if (Model.Count > 0)
+        {
+            var grupos = Model.GroupBy(v => v.Total).OrderByDescending(g => g.Key).ToList();
+            <table>
+                <thead><tr><th>Monto Total</th><th>Frec. Abs. (f)</th><th>Frec. Rel. (f/n)</th><th>Proporcion</th></tr></thead>
+                <tbody>
+                @foreach (var g in grupos)
+                {
+                    int f = g.Count();
+                    double fr = (double)f / Model.Count;
+                    int pct = (int)Math.Round(fr * 100);
+                    <tr>
+                        <td><strong>@g.Key</strong></td>
+                        <td>@f</td>
+                        <td>@fr.ToString("0.0000")</td>
+                        <td><div class="bar-bg"><div class="bar-fill" style="width:@(pct)%%;"></div></div>@pct%%</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p style="color:#6e4f3a;">Registra ventas para calcular la frecuencia relativa y la proporcion.</p>
+        }
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+@{
+    var productos = ViewBag.Productos as List<MokaHouse.Models.Producto> ?? new List<MokaHouse.Models.Producto>();
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MokaHouse - Nueva Venta</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6ede2;
+    color: #2e1a10;
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #3a2112 0%%, #241209 100%%);
+    color: #fff8f0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow: 4px 0 18px rgba(36, 18, 9, 0.14);
+}
+.brand-box {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.14);
+    margin-bottom: 10px;
+}
+.brand-title { font-size: 24px; font-weight: 800; color: #fff8f0; }
+.brand-sub { font-size: 12px; color: #dfc2a3; margin-top: 3px; font-style: italic; }
+.nav-link {
+    display: block;
+    color: #f3e3d2;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.22s ease;
+}
+.nav-link:hover {
+    background: rgba(214, 162, 118, 0.2);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+.nav-link.active {
+    background: #c98c5b;
+    color: #231209;
+    font-weight: 700;
+}
+.main { flex: 1; padding: 26px 28px 36px; }
+.card {
+    max-width: 600px;
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: 0 6px 18px rgba(58, 33, 18, 0.06);
+    transition: transform 0.22s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.card h1 { margin: 0 0 6px; font-size: 23px; color: #2e1a10; }
+.sub { margin: 0 0 18px; font-size: 13px; color: #6e4f3a; font-style: italic; }
+.err {
+    background: #fdecea;
+    border-left: 4px solid #c62828;
+    color: #8e1515;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+.field { margin-bottom: 14px; }
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #3a2112;
+}
+.field input {
+    width: 100%%;
+    padding: 11px 12px;
+    border: 1px solid #cbb195;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+    color: #2e1a10;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field input:focus {
+    outline: none;
+    border-color: #8c583a;
+    box-shadow: 0 0 0 3px rgba(140, 88, 58, 0.16);
+}
+.btn {
+    width: 100%%;
+    background: linear-gradient(90deg, #5c361f 0%%, #8c583a 100%%);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-title">? MokaHouse</div>
+        <div class="brand-sub">Mas que cafe, una experiencia</div>
+    </div>
+    <a href="/Ventas/Index" class="nav-link">Inicio</a>
+    <a href="/Ventas/NuevaVenta" class="nav-link active">Nueva Venta</a>
+    <a href="/Ventas/Historial" class="nav-link">Historial</a>
+    <a href="/Ventas/Inventario" class="nav-link">Inventario</a>
+    <a href="/Ventas/Estadisticas" class="nav-link">Estadistica</a>
+</aside>
+<main class="main">
+    <div class="card">
+        <h1>Registrar Nueva Venta</h1>
+        <p class="sub">Mas que cafe, una experiencia.</p>
+        @if (ViewBag.Error != null)
+        {
+            <div class="err">@ViewBag.Error</div>
+        }
+        <form method="post" action="/Ventas/Crear">
+            <div class="field">
+                <label>Cliente</label>
+                <input type="text" name="clienteNombre" placeholder="Ej. Camila Perez" required />
+            </div>
+            <div class="field">
+                <label>Producto</label>
+                <input type="text" name="productoNombre" list="productosList" placeholder="Ej. Latte Vainilla" required />
+                <datalist id="productosList">
+                    @foreach (var p in productos)
+                    {
+                        <option value="@p.Nombre"></option>
+                    }
+                </datalist>
+            </div>
+            <div class="field">
+                <label>Cantidad</label>
+                <input type="number" name="cantidad" min="1" value="1" required />
+            </div>
+            <div class="field">
+                <label>Precio Unitario</label>
+                <input type="number" step="0.01" name="precioUnitario" min="0.01" placeholder="Ej. 15.00" required />
+            </div>
+            <button type="submit" class="btn">Guardar Venta</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

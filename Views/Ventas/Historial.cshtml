@@ -1,0 +1,156 @@
+@model List<MokaHouse.Models.Venta>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MokaHouse - Historial</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6ede2;
+    color: #2e1a10;
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #3a2112 0%%, #241209 100%%);
+    color: #fff8f0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow: 4px 0 18px rgba(36, 18, 9, 0.14);
+}
+.brand-box {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.14);
+    margin-bottom: 10px;
+}
+.brand-title { font-size: 24px; font-weight: 800; color: #fff8f0; }
+.brand-sub { font-size: 12px; color: #dfc2a3; margin-top: 3px; font-style: italic; }
+.nav-link {
+    display: block;
+    color: #f3e3d2;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.22s ease;
+}
+.nav-link:hover {
+    background: rgba(214, 162, 118, 0.2);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+.nav-link.active {
+    background: #c98c5b;
+    color: #231209;
+    font-weight: 700;
+}
+.main { flex: 1; padding: 26px 28px 36px; }
+.card {
+    background: #fffaf4;
+    border: 1px solid #e6d2bc;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 18px rgba(58, 33, 18, 0.06);
+}
+.card h1 { margin: 0 0 6px; font-size: 23px; color: #2e1a10; }
+.sub { margin: 0 0 16px; font-size: 13px; color: #6e4f3a; font-style: italic; }
+.ok {
+    background: #e6f4ea;
+    border-left: 4px solid #2e7d32;
+    color: #1b5e20;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+table { width: 100%%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px; color: #6e4f3a; border-bottom: 2px solid #ead8c3; font-size: 13px; }
+td { padding: 11px 10px; border-bottom: 1px solid #f1e4d5; color: #2e1a10; }
+tbody tr { transition: background 0.18s ease; }
+tbody tr:hover { background: #fdf3e7; }
+.btn-del {
+    background: #fbe9e7;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+}
+.btn-del:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-title">? MokaHouse</div>
+        <div class="brand-sub">Mas que cafe, una experiencia</div>
+    </div>
+    <a href="/Ventas/Index" class="nav-link">Inicio</a>
+    <a href="/Ventas/NuevaVenta" class="nav-link">Nueva Venta</a>
+    <a href="/Ventas/Historial" class="nav-link active">Historial</a>
+    <a href="/Ventas/Inventario" class="nav-link">Inventario</a>
+    <a href="/Ventas/Estadisticas" class="nav-link">Estadistica</a>
+</aside>
+<main class="main">
+    <div class="card">
+        <h1>Historial de Ventas</h1>
+        <p class="sub">Mas que cafe, una experiencia.</p>
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="ok">@ViewBag.Mensaje</div>
+        }
+        @if (Model.Count == 0)
+        {
+            <p style="color:#6e4f3a;">No hay ventas registradas todavia.</p>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Total</th>
+                        <th>Accion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td>#@v.Id</td>
+                        <td>@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>(v.Cliente?.Nombre ?? "General")</td>
+                        <td>(v.Producto?.Nombre ?? "Producto")</td>
+                        <td>@v.Cantidad</td>
+                        <td><strong>@v.Total</strong></td>
+                        <td>
+                            <form method="post" action="/Ventas/Eliminar" style="display:inline;">
+                                <input type="hidden" name="id" value="@v.Id" />
+                                <button type="submit" class="btn-del">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</main>
+</body>
+</html>
